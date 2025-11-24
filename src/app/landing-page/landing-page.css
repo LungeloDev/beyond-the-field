@@ -1,17 +1,18 @@
 .gallery-box {
-  position: relative;
   width: 100%;
+  height: 320px; /* uniform height */
   overflow: hidden;
-  background: #020617; /* same as site background */
-  line-height: 0; /* REMOVE whitespace gap */
+  background: #020617;
 }
 
 .gallery-box img {
   width: 100%;
-  height: auto;        /* ensures full image is shown */
-  display: block;       /* removes gaps below img */
-  object-fit: contain;  /* shows the full image with NO cropping */
+  height: 100%;
+  object-fit: cover;  /* perfect uniform grid */
+  display: block;
 }
+
+
 
 @keyframes slideDown {
   from {
