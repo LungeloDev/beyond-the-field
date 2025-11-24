@@ -1,0 +1,436 @@
+<!-- PAGE WRAPPER -->
+<main class="min-h-screen bg-[#020617] text-white font-sans">
+
+  <!-- TOP NAV -->
+  <header class="fixed top-0 left-0 right-0 z-30 border-b border-white/5 bg-[#020617]/80 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+
+    <!-- Logo + name -->
+    <div class="flex items-center gap-3 cursor-pointer" (click)="scrollToTop()">
+      <div class="relative">
+        <div class="absolute inset-0 rounded-full bg-teal-500/40 blur-md"></div>
+        <img src="/assets/logo-big.jpeg" alt="Beyond Da Field logo"
+             class="relative w-10 h-10 rounded-full object-contain border border-white/10" />
+      </div>
+      <div class="leading-tight">
+        <div class="font-semibold tracking-tight">Beyond Da Field</div>
+        <div class="text-xs text-teal-300">Life beyond the 90 minutes</div>
+      </div>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8 text-sm text-gray-200">
+      <button class="hover:text-teal-300" (click)="scrollToSection('about')">About</button>
+      <button class="hover:text-teal-300" (click)="scrollToSection('programmes')">Programmes</button>
+      <button class="hover:text-teal-300" (click)="scrollToSection('impact')">Impact</button>
+      <button class="hover:text-teal-300" (click)="scrollToSection('gallery')">Gallery</button>
+      <button class="hover:text-teal-300" (click)="scrollToSection('contact')">Contact</button>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <button class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-teal-500 hover:bg-teal-600
+                   text-sm font-semibold shadow-lg shadow-teal-500/30 transition"
+            (click)="scrollToSection('contact')">
+      Get Involved
+    </button>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="md:hidden text-gray-200 text-2xl" (click)="toggleMobileMenu()">
+      ☰
+    </button>
+  </div>
+
+  <!-- MOBILE MENU PANEL -->
+  <div 
+    *ngIf="mobileMenuOpen"
+    class="md:hidden bg-[#030a17]/95 backdrop-blur-lg border-t border-white/10 shadow-xl animate-slideDown">
+
+    <div class="flex flex-col text-gray-200 text-sm p-6 space-y-4">
+
+      <button class="text-left hover:text-teal-300" (click)="mobileNav('about')">About</button>
+      <button class="text-left hover:text-teal-300" (click)="mobileNav('programmes')">Programmes</button>
+      <button class="text-left hover:text-teal-300" (click)="mobileNav('impact')">Impact</button>
+      <button class="text-left hover:text-teal-300" (click)="mobileNav('gallery')">Gallery</button>
+      <button class="text-left hover:text-teal-300" (click)="mobileNav('contact')">Contact</button>
+
+      <button 
+        class="mt-4 w-full px-5 py-2 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold shadow-lg shadow-teal-500/30 transition"
+        (click)="mobileNav('contact')">
+        Get Involved
+      </button>
+
+    </div>
+  </div>
+</header>
+
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-28 md:pt-32 pb-20 md:pb-28">
+
+    <!-- BACKGROUND GRADIENT + BLURS -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#020617] via-[#041830] to-[#062243]"></div>
+    <div class="absolute top-1/3 -left-20 w-[500px] h-[500px] rounded-full bg-teal-500/20 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full bg-blue-500/10 blur-[140px]"></div>
+
+    <!-- HERO IMAGE BLENDED -->
+    <img src="/assets/hero-image.jpeg"
+      class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-soft-light pointer-events-none" />
+
+    <!-- CONTENT -->
+    <div class="relative z-10 max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+
+      <!-- LEFT CONTENT -->
+      <div class="flex-1 fade-in-up">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 backdrop-blur border border-white/10 text-teal-300 text-xs md:text-sm">
+          Empowering SA Football • Youth • Rural Talent
+        </div>
+
+        <h1 class="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
+          Building <span class="text-teal-400">future leaders</span><br />
+          beyond the football field.
+        </h1>
+
+        <p class="mt-5 text-gray-300 text-base md:text-lg max-w-xl leading-relaxed">
+          Beyond Da Field is an educational and networking platform uplifting women, men, boys and girls from
+          rural areas and previously disadvantaged communities. We help players, coaches and agents grow in
+          mindset, media, education and entrepreneurship — on and off the pitch.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-4">
+          <button
+            class="px-7 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-sm md:text-base font-semibold shadow-lg shadow-teal-500/30 transition"
+            (click)="scrollToSection('contact')">
+            Join a programme
+          </button>
+
+          <button
+            class="px-7 py-2.5 rounded-full border border-white/20 text-sm md:text-base text-white hover:bg-white/5 transition"
+            (click)="scrollToSection('programmes')">
+            Explore services
+          </button>
+        </div>
+
+        <!-- STATS -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+          <div class="glass-card">
+            <div class="text-2xl font-bold text-white">1000+</div>
+            <div class="mt-1 text-gray-400">Players & coaches reached</div>
+          </div>
+          <div class="glass-card">
+            <div class="text-2xl font-bold text-white">40+</div>
+            <div class="mt-1 text-gray-400">Grassroots clubs engaged</div>
+          </div>
+          <div class="glass-card">
+            <div class="text-2xl font-bold text-white">Across SA</div>
+            <div class="mt-1 text-gray-400">With a focus on rural areas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT LOGO / CARD -->
+      <div class="flex-1 flex justify-center items-center fade-in-up delay-1">
+        <div class="relative w-full max-w-sm">
+          <div class="absolute inset-0 rounded-[32px] bg-teal-500/30 blur-[80px]"></div>
+
+          <div
+            class="relative rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_0_45px_rgba(15,118,110,0.4)] p-6 flex flex-col items-center">
+            <img src="/assets/logo-big.jpeg"
+              class="w-40 h-40 object-contain drop-shadow-[0_0_25px_rgba(45,212,191,0.6)] mb-3" />
+            <h2 class="text-lg font-semibold mb-1 text-center">“Life beyond the 90 minutes”</h2>
+            <p class="text-xs text-center text-gray-300 leading-relaxed">
+              A safe space for South African footballers and football lovers to learn, tell stories and build
+              futures that go beyond match day.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="relative py-16 md:py-20 bg-[#050b18] border-t border-white/5 overflow-hidden">
+
+    <!-- BACKGROUND GLOWS -->
+    <div class="absolute -top-20 -left-20 w-[380px] h-[380px] bg-teal-500/20 blur-[140px] rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-blue-500/10 blur-[160px] rounded-full"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 grid md:grid-cols-[1.3fr,1fr] gap-10 md:gap-14 items-start">
+
+      <!-- TEXT BLOCK -->
+      <div class="space-y-5 fade-in-up">
+        <h2 class="text-3xl font-bold text-white tracking-tight">
+          <span class="text-teal-400">About</span> Beyond Da Field
+        </h2>
+
+        <p class="section-body">
+          Beyond_da_Field is an educational and networking platform where we ignite change through impactful
+          initiatives aimed at uplifting women, men, boys and girls from rural areas, farms and previously
+          disadvantaged backgrounds who aspire to lead conversations and shape their futures within and beyond
+          football.
+        </p>
+
+        <p class="section-body">
+          Through youth summits, conferences, seminars and intimate conversations, we connect football
+          contributors across all walks of life. We believe there is life outside the 90-minute game – and that
+          the human being must always be nourished.
+        </p>
+
+        <p class="section-body">
+          Our work focuses on empowerment and career development for footballers, coaches, agents and talent
+          identifiers – both during their active years and long after the final whistle.
+        </p>
+      </div>
+
+      <!-- WHAT WE STAND FOR CARD -->
+      <div class="relative fade-in-up delay-1">
+
+        <!-- GLOW BEHIND CARD -->
+        <div class="absolute inset-0 bg-teal-500/25 blur-[90px] rounded-2xl"></div>
+
+        <div class="relative glass-card space-y-4 border border-white/10 shadow-[0_0_30px_rgba(0,255,200,0.12)]">
+          <h3 class="text-lg font-semibold text-teal-300">What we stand for</h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li>• Connecting football with humanity, purpose and self-awareness.</li>
+            <li>• Creating career pathways beyond the playing field.</li>
+            <li>• Championing mental, emotional and physical well-being.</li>
+            <li>• Giving rural talent a platform to be seen, heard and equipped.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROGRAMMES / SERVICES SECTION -->
+  <section id="programmes" class="relative py-16 md:py-20 bg-[#040b19] overflow-hidden">
+
+    <!-- BACKGROUND GLOW ACCENTS -->
+    <div class="absolute top-1/4 right-0 w-[350px] h-[350px] bg-teal-500/15 blur-[140px] rounded-full"></div>
+    <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] bg-blue-500/10 blur-[150px] rounded-full"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6">
+
+      <!-- SECTION HEAD -->
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 fade-in-up">
+        <div>
+          <h2 class="text-3xl font-bold text-white tracking-tight">
+            <span class="text-teal-400">Programmes</span> & Services
+          </h2>
+          <p class="section-subtitle">
+            Practical tools, tailored for South African footballers, coaches, agents and clubs.
+          </p>
+        </div>
+        <div class="text-xs md:text-sm text-gray-400 italic">
+          “Every coach and player must own something.”
+        </div>
+      </div>
+
+      <!-- PROGRAMME CARDS -->
+      <div class="grid md:grid-cols-3 gap-7">
+
+        <!-- MEDIA TRAINING -->
+        <article class="programme-card relative overflow-hidden">
+
+          <!-- GLOW -->
+          <div class="absolute inset-0 bg-teal-500/10 blur-[60px] rounded-2xl"></div>
+
+          <div class="relative space-y-3">
+            <h3 class="programme-title">Media Training Programme</h3>
+            <p class="programme-body">
+              A 4-week curriculum for clubs in rural areas covering press interviews, social media etiquette,
+              storytelling and body language – for players, coaches and management.
+            </p>
+            <ul class="programme-list">
+              <li>• On-camera practice & interview simulations.</li>
+              <li>• Digital media skills: content planning, basic editing.</li>
+              <li>• Storytelling: helping players own and share their journeys.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- VUSELELA -->
+        <article class="programme-card relative overflow-hidden">
+
+          <!-- GLOW -->
+          <div class="absolute inset-0 bg-teal-400/10 blur-[60px] rounded-2xl"></div>
+
+          <div class="relative space-y-3">
+            <h3 class="programme-title">Vuselela Education Programme</h3>
+            <p class="programme-body">
+              Online classes for adult players and coaches who did not finish school, guiding them towards a
+              matric-equivalent qualification.
+            </p>
+            <ul class="programme-list">
+              <li>• Flexible study around training and fixtures.</li>
+              <li>• Small-group support and accountability.</li>
+              <li>• Pathways into further study and training.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ENTREPRENEURSHIP -->
+        <article class="programme-card relative overflow-hidden">
+
+          <!-- GLOW -->
+          <div class="absolute inset-0 bg-teal-300/10 blur-[60px] rounded-2xl"></div>
+
+          <div class="relative space-y-3">
+            <h3 class="programme-title">Entrepreneurship Workshops</h3>
+            <p class="programme-body">
+              Hands-on sessions helping players and coaches design side-hustles and long-term income streams,
+              while still active in football.
+            </p>
+            <ul class="programme-list">
+              <li>• Basics of business models & money management.</li>
+              <li>• Translating football skills into business value.</li>
+              <li>• Inspiring case studies from SA sports entrepreneurs.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- IMPACT / PODCAST STYLE SECTION -->
+  <section id="impact" class="py-16 md:py-20 bg-[#050b18] border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.2fr,1fr] gap-10 md:gap-14 items-start">
+
+      <!-- LEFT: PODCAST / CONVERSATIONS -->
+      <div>
+        <h2 class="section-title">Conversations Beyond Da Field</h2>
+        <p class="section-subtitle mb-6">
+          A space where footballers, psychologists, journalists, agents and community leaders unpack the
+          realities of life in and around South African football.
+        </p>
+
+        <div class="space-y-4">
+          <div class="glass-card flex items-start gap-3 p-4">
+            <div class="h-9 w-9 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">EP 01</div>
+            <div>
+              <div class="font-semibold text-sm">“Rural Roots, Global Mindset”</div>
+              <p class="text-xs text-gray-300 mt-1">
+                A conversation on navigating identity, pressure and opportunity when you come from a small town
+                but dream on a global scale.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card flex items-start gap-3 p-4">
+            <div class="h-9 w-9 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">EP 02</div>
+            <div>
+              <div class="font-semibold text-sm">“Owning your story as a player”</div>
+              <p class="text-xs text-gray-300 mt-1">
+                Media coaches and former pros share how to use digital platforms to tell honest stories – without
+                losing yourself in the noise.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card flex items-start gap-3 p-4">
+            <div class="h-9 w-9 rounded-full bg-teal-500/20 flex items-center justify-center text-xs">EP 03</div>
+            <div>
+              <div class="font-semibold text-sm">“Money, contracts and mental health”</div>
+              <p class="text-xs text-gray-300 mt-1">
+                Practical talk around agents, contracts, finances and the emotional toll of uncertainty in a
+                football career.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: QUOTE CARD -->
+      <aside class="glass-card p-6 md:p-7 flex flex-col justify-between">
+        <p class="text-sm text-gray-200 leading-relaxed italic">
+          “There is life outside the 90 minutes. When the stadium lights switch off, the human being remains. Our
+          work is to make sure that human is equipped, seen and supported.”
+        </p>
+        <div class="mt-4 text-sm">
+          <div class="font-semibold text-white">Beyond Da Field</div>
+          <div class="text-gray-400">Founder’s message</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-16 md:py-20 bg-[#020617]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+        <div>
+          <h2 class="section-title">On & Off the Pitch</h2>
+          <p class="section-subtitle">
+            Moments from workshops, community events and conversations that shape futures.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2 p-2">
+        <div class="gallery-box"><img src="/assets/gallery-1.jpeg" /></div>
+        <div class="gallery-box"><img src="/assets/gallery-2.jpeg" /></div>
+        <div class="gallery-box"><img src="/assets/gallery-3.jpeg" /></div>
+        <div class="gallery-box"><img src="/assets/gallery-4.jpeg" /></div>
+        <div class="gallery-box"><img src="/assets/gallery-5.jpeg" /></div>
+        <div class="gallery-box"><img src="/assets/gallery-6.jpeg" /></div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA SECTION -->
+  <section id="contact" class="py-16 md:py-20 bg-[#050b18] border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="glass-card p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-7 md:gap-10">
+        <div class="space-y-3">
+          <h2 class="section-title !mb-0">Let’s build beyond the field</h2>
+          <p class="section-subtitle !mb-0">
+            Partner with us for your club, school, academy, community project or corporate initiative.
+          </p>
+          <div class="text-sm text-gray-300">
+            <p>Email: <span class="font-semibold text-white">letsdothis@bdf.co.za</span></p>
+            <p>Phone: <span class="font-semibold text-white">+27 69 257 6170</span></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 min-w-[220px]">
+          <button
+            class="w-full px-6 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-sm font-semibold shadow-lg shadow-teal-500/40 transition"
+            (click)="openEmail()">
+            Email Beyond Da Field
+          </button>
+          <button
+            class="w-full px-6 py-2.5 rounded-full border border-white/20 text-sm text-white hover:bg-white/5 transition"
+            (click)="openWhatsApp()">
+            WhatsApp the team
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-6 bg-[#020617] border-t border-white/5">
+    <div
+      class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <div>© {{ currentYear }} Beyond Da Field. All rights reserved.</div>
+      <div class="flex flex-wrap gap-4">
+        <span>Made in South Africa.</span>
+        <span>Football • Education • Humanity</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button *ngIf="showScrollTop"
+    class="fixed bottom-5 right-5 z-40 rounded-full bg-teal-500 hover:bg-teal-600 text-white w-10 h-10 flex items-center justify-center shadow-lg shadow-teal-500/40 text-lg transition"
+    (click)="scrollToTop()" aria-label="Scroll to top">
+    ↑
+  </button>
+
+</main>

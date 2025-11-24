@@ -1,0 +1,30 @@
+.gallery-box {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #020617; /* same as site background */
+  line-height: 0; /* REMOVE whitespace gap */
+}
+
+.gallery-box img {
+  width: 100%;
+  height: auto;        /* ensures full image is shown */
+  display: block;       /* removes gaps below img */
+  object-fit: contain;  /* shows the full image with NO cropping */
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.25s ease-out forwards;
+}
+
